@@ -1,0 +1,16 @@
+create table proposal_projection(id uuid primary key, card jsonb not null);
+create index by_edition on proposal_projection((card->>'editionId'),(card->>'status'));
+create table assignment(id uuid primary key, proposal uuid references proposal_projection, data jsonb);
+create unique index active_pair on assignment(proposal,(data->>'reviewerId')) where data->>'status'='ACTIVE';
+create index by_reviewer on assignment((data->>'reviewerId'));
+create table conflict(id uuid primary key,proposal uuid references proposal_projection,data jsonb);
+create unique index blocked on conflict(proposal,(data->>'reviewerId'));
+create table review(seq bigserial unique,id uuid primary key,proposal uuid references proposal_projection,data jsonb);
+create index by_version on review(proposal,(data->>'version'));
+create table operation(id uuid primary key,proposal uuid references proposal_projection,data jsonb,updated timestamptz default now());
+create unique index one_pending on operation(proposal) where data->>'status'='PENDING';
+create table decision(id uuid primary key,proposal uuid unique references proposal_projection,data jsonb);
+create table question(id uuid primary key,proposal uuid references proposal_projection,data jsonb);
+create table answer(id uuid primary key,proposal uuid references proposal_projection,data jsonb);
+create unique index once on answer((data->>'questionId'));
+create table internal_comment(id uuid primary key,proposal uuid references proposal_projection,data jsonb);

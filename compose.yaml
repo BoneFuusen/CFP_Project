@@ -1,0 +1,79 @@
+x-db: &db
+  image: postgres:16-alpine
+  environment: {POSTGRES_PASSWORD: local, POSTGRES_DB: cfp}
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U postgres -d cfp"]
+    interval: 3s
+    timeout: 3s
+    retries: 40
+x-api: &api
+  healthcheck:
+    test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/health"]
+    interval: 4s
+    timeout: 3s
+    retries: 60
+services:
+  rabbit:
+    image: rabbitmq:4.1-management-alpine
+    hostname: rabbit
+    environment: {RABBITMQ_DEFAULT_USER: local, RABBITMQ_DEFAULT_PASS: local}
+    volumes: [queue:/var/lib/rabbitmq]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 6s
+      retries: 30
+  mocksdb:
+    <<: *db
+    volumes: [mocks:/var/lib/postgresql/data]
+  mocks:
+    <<: *api
+    build: {context: ., dockerfile: mocks/Dockerfile}
+    environment: {APP: mocks, DEMO: "${DEMO:-false}"}
+    depends_on:
+      mocksdb: {condition: service_healthy}
+      rabbit: {condition: service_healthy}
+  submissiondb:
+    <<: *db
+    volumes: [submission:/var/lib/postgresql/data]
+  submission:
+    <<: *api
+    build: {context: ., dockerfile: services/submission/Dockerfile}
+    environment: {APP: submission, DEMO: "${DEMO:-false}"}
+    depends_on:
+      submissiondb: {condition: service_healthy}
+      rabbit: {condition: service_healthy}
+      mocks: {condition: service_healthy}
+  reviewdb:
+    <<: *db
+    volumes: [review:/var/lib/postgresql/data]
+  review:
+    <<: *api
+    build: {context: ., dockerfile: services/review/Dockerfile}
+    environment: {APP: review, DEMO: "${DEMO:-false}"}
+    depends_on:
+      reviewdb: {condition: service_healthy}
+      rabbit: {condition: service_healthy}
+      mocks: {condition: service_healthy}
+  gateway: &gateway
+    build:
+      context: .
+      dockerfile: infra/Dockerfile
+    depends_on:
+      submission: {condition: service_healthy}
+      review: {condition: service_healthy}
+    ports: ["127.0.0.1:${PORT:-8080}:80"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      interval: 4s
+      timeout: 3s
+      retries: 10
+  https:
+    <<: *gateway
+    profiles: [https]
+    ports: ["127.0.0.1:${TLS_PORT:-8443}:443"]
+volumes:
+  queue:
+  mocks:
+  submission:
+  review:

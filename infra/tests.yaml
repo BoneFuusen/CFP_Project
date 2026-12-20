@@ -1,0 +1,13 @@
+services:
+  api-test:
+    image: python:3.12-alpine
+    volumes: ["./scripts/tests:/tests:ro"]
+    working_dir: /tests
+    environment: {BASE: "http://gateway", PYTHONDONTWRITEBYTECODE: "1", PYTHONUNBUFFERED: "1"}
+    profiles: [tests]
+  browser:
+    build:
+      context: .
+      dockerfile: infra/browser.Dockerfile
+    environment: {BASE: "http://gateway"}
+    profiles: [tests]

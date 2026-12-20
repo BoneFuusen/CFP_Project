@@ -1,0 +1,1368 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "ProposalSubmitted"
+          ]
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "occurredAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlationId": {
+          "type": "string"
+        },
+        "aggregateId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "aggregateVersion": {
+          "type": "integer"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "proposalId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "editionId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "ownerId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "version": {
+              "type": "integer"
+            },
+            "authorIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            "snapshot": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "abstract": {
+                  "type": "string"
+                },
+                "audience": {
+                  "type": "string"
+                },
+                "authorIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "format": {
+                  "type": "string"
+                },
+                "durationMinutes": {
+                  "type": "integer"
+                }
+              },
+              "example": {
+                "title": "Доставка сообщений",
+                "abstract": "Разбор сбоев на практике",
+                "audience": "Разработчики",
+                "authorIds": [
+                  "00000000-0000-0000-0000-000000000001"
+                ],
+                "format": "TALK",
+                "durationMinutes": 30
+              }
+            }
+          },
+          "required": [
+            "proposalId",
+            "editionId",
+            "ownerId",
+            "version",
+            "authorIds",
+            "snapshot"
+          ]
+        }
+      },
+      "required": [
+        "messageId",
+        "type",
+        "schemaVersion",
+        "occurredAt",
+        "correlationId",
+        "aggregateId",
+        "aggregateVersion",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "ProposalVersionChanged"
+          ]
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "occurredAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlationId": {
+          "type": "string"
+        },
+        "aggregateId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "aggregateVersion": {
+          "type": "integer"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "proposalId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "editionId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "ownerId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "version": {
+              "type": "integer"
+            },
+            "authorIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            "snapshot": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "abstract": {
+                  "type": "string"
+                },
+                "audience": {
+                  "type": "string"
+                },
+                "authorIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "format": {
+                  "type": "string"
+                },
+                "durationMinutes": {
+                  "type": "integer"
+                }
+              },
+              "example": {
+                "title": "Доставка сообщений",
+                "abstract": "Разбор сбоев на практике",
+                "audience": "Разработчики",
+                "authorIds": [
+                  "00000000-0000-0000-0000-000000000001"
+                ],
+                "format": "TALK",
+                "durationMinutes": 30
+              }
+            }
+          },
+          "required": [
+            "proposalId",
+            "editionId",
+            "ownerId",
+            "version",
+            "authorIds",
+            "snapshot"
+          ]
+        }
+      },
+      "required": [
+        "messageId",
+        "type",
+        "schemaVersion",
+        "occurredAt",
+        "correlationId",
+        "aggregateId",
+        "aggregateVersion",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "ProposalWithdrawn"
+          ]
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "occurredAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlationId": {
+          "type": "string"
+        },
+        "aggregateId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "aggregateVersion": {
+          "type": "integer"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "proposalId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "editionId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "ownerId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "version": {
+              "type": "integer"
+            },
+            "authorIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            "snapshot": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "abstract": {
+                  "type": "string"
+                },
+                "audience": {
+                  "type": "string"
+                },
+                "authorIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "format": {
+                  "type": "string"
+                },
+                "durationMinutes": {
+                  "type": "integer"
+                }
+              },
+              "example": {
+                "title": "Доставка сообщений",
+                "abstract": "Разбор сбоев на практике",
+                "audience": "Разработчики",
+                "authorIds": [
+                  "00000000-0000-0000-0000-000000000001"
+                ],
+                "format": "TALK",
+                "durationMinutes": 30
+              }
+            }
+          },
+          "required": [
+            "proposalId",
+            "editionId",
+            "ownerId",
+            "version",
+            "authorIds",
+            "snapshot"
+          ]
+        }
+      },
+      "required": [
+        "messageId",
+        "type",
+        "schemaVersion",
+        "occurredAt",
+        "correlationId",
+        "aggregateId",
+        "aggregateVersion",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "ParticipationConfirmed"
+          ]
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "occurredAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlationId": {
+          "type": "string"
+        },
+        "aggregateId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "aggregateVersion": {
+          "type": "integer"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "proposalId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "editionId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "ownerId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "version": {
+              "type": "integer"
+            },
+            "authorIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            "snapshot": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "abstract": {
+                  "type": "string"
+                },
+                "audience": {
+                  "type": "string"
+                },
+                "authorIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "format": {
+                  "type": "string"
+                },
+                "durationMinutes": {
+                  "type": "integer"
+                }
+              },
+              "example": {
+                "title": "Доставка сообщений",
+                "abstract": "Разбор сбоев на практике",
+                "audience": "Разработчики",
+                "authorIds": [
+                  "00000000-0000-0000-0000-000000000001"
+                ],
+                "format": "TALK",
+                "durationMinutes": 30
+              }
+            },
+            "speakerIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            "recipientId": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "required": [
+            "proposalId",
+            "editionId",
+            "ownerId",
+            "version",
+            "authorIds",
+            "snapshot",
+            "speakerIds",
+            "recipientId"
+          ]
+        }
+      },
+      "required": [
+        "messageId",
+        "type",
+        "schemaVersion",
+        "occurredAt",
+        "correlationId",
+        "aggregateId",
+        "aggregateVersion",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "SpeakerDeclined"
+          ]
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "occurredAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlationId": {
+          "type": "string"
+        },
+        "aggregateId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "aggregateVersion": {
+          "type": "integer"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "proposalId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "editionId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "ownerId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "version": {
+              "type": "integer"
+            },
+            "authorIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            "snapshot": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "abstract": {
+                  "type": "string"
+                },
+                "audience": {
+                  "type": "string"
+                },
+                "authorIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "format": {
+                  "type": "string"
+                },
+                "durationMinutes": {
+                  "type": "integer"
+                }
+              },
+              "example": {
+                "title": "Доставка сообщений",
+                "abstract": "Разбор сбоев на практике",
+                "audience": "Разработчики",
+                "authorIds": [
+                  "00000000-0000-0000-0000-000000000001"
+                ],
+                "format": "TALK",
+                "durationMinutes": 30
+              }
+            },
+            "speakerIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              }
+            },
+            "recipientId": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "required": [
+            "proposalId",
+            "editionId",
+            "ownerId",
+            "version",
+            "authorIds",
+            "snapshot",
+            "speakerIds",
+            "recipientId"
+          ]
+        }
+      },
+      "required": [
+        "messageId",
+        "type",
+        "schemaVersion",
+        "occurredAt",
+        "correlationId",
+        "aggregateId",
+        "aggregateVersion",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "RevisionRequested"
+          ]
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "occurredAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlationId": {
+          "type": "string"
+        },
+        "aggregateId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "aggregateVersion": {
+          "type": "integer"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "proposalId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "requestId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "recipientId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "baseVersion": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "proposalId",
+            "requestId",
+            "recipientId",
+            "baseVersion"
+          ]
+        }
+      },
+      "required": [
+        "messageId",
+        "type",
+        "schemaVersion",
+        "occurredAt",
+        "correlationId",
+        "aggregateId",
+        "aggregateVersion",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "RevisionResolved"
+          ]
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "occurredAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlationId": {
+          "type": "string"
+        },
+        "aggregateId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "aggregateVersion": {
+          "type": "integer"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "proposalId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "requestId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "recipientId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "baseVersion": {
+              "type": "integer"
+            },
+            "result": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "proposalId",
+            "requestId",
+            "recipientId",
+            "baseVersion",
+            "result"
+          ]
+        }
+      },
+      "required": [
+        "messageId",
+        "type",
+        "schemaVersion",
+        "occurredAt",
+        "correlationId",
+        "aggregateId",
+        "aggregateVersion",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "ReviewerAssigned"
+          ]
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "occurredAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlationId": {
+          "type": "string"
+        },
+        "aggregateId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "aggregateVersion": {
+          "type": "integer"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "proposalId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "editionId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "version": {
+              "type": "integer"
+            },
+            "recipientId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "assignmentId": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "required": [
+            "proposalId",
+            "editionId",
+            "version",
+            "recipientId",
+            "assignmentId"
+          ]
+        }
+      },
+      "required": [
+        "messageId",
+        "type",
+        "schemaVersion",
+        "occurredAt",
+        "correlationId",
+        "aggregateId",
+        "aggregateVersion",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "ConflictDeclared"
+          ]
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "occurredAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlationId": {
+          "type": "string"
+        },
+        "aggregateId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "aggregateVersion": {
+          "type": "integer"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "proposalId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "editionId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "version": {
+              "type": "integer"
+            },
+            "recipientId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "assignmentId": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "required": [
+            "proposalId",
+            "editionId",
+            "version",
+            "recipientId",
+            "assignmentId"
+          ]
+        }
+      },
+      "required": [
+        "messageId",
+        "type",
+        "schemaVersion",
+        "occurredAt",
+        "correlationId",
+        "aggregateId",
+        "aggregateVersion",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "ReviewerRecused"
+          ]
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "occurredAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlationId": {
+          "type": "string"
+        },
+        "aggregateId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "aggregateVersion": {
+          "type": "integer"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "proposalId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "editionId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "version": {
+              "type": "integer"
+            },
+            "recipientId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "assignmentId": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "required": [
+            "proposalId",
+            "editionId",
+            "version",
+            "recipientId",
+            "assignmentId"
+          ]
+        }
+      },
+      "required": [
+        "messageId",
+        "type",
+        "schemaVersion",
+        "occurredAt",
+        "correlationId",
+        "aggregateId",
+        "aggregateVersion",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "QuorumReached"
+          ]
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "occurredAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlationId": {
+          "type": "string"
+        },
+        "aggregateId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "aggregateVersion": {
+          "type": "integer"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "proposalId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "editionId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "version": {
+              "type": "integer"
+            },
+            "recipientId": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "required": [
+            "proposalId",
+            "editionId",
+            "version",
+            "recipientId"
+          ]
+        }
+      },
+      "required": [
+        "messageId",
+        "type",
+        "schemaVersion",
+        "occurredAt",
+        "correlationId",
+        "aggregateId",
+        "aggregateVersion",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "DecisionReservationRequested"
+          ]
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "occurredAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlationId": {
+          "type": "string"
+        },
+        "aggregateId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "aggregateVersion": {
+          "type": "integer"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "proposalId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "operationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "version": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "proposalId",
+            "operationId",
+            "version"
+          ]
+        }
+      },
+      "required": [
+        "messageId",
+        "type",
+        "schemaVersion",
+        "occurredAt",
+        "correlationId",
+        "aggregateId",
+        "aggregateVersion",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "DecisionReservationCancelled"
+          ]
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "occurredAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlationId": {
+          "type": "string"
+        },
+        "aggregateId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "aggregateVersion": {
+          "type": "integer"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "proposalId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "operationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "version": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "proposalId",
+            "operationId",
+            "version"
+          ]
+        }
+      },
+      "required": [
+        "messageId",
+        "type",
+        "schemaVersion",
+        "occurredAt",
+        "correlationId",
+        "aggregateId",
+        "aggregateVersion",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "DecisionReservationGranted"
+          ]
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "occurredAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlationId": {
+          "type": "string"
+        },
+        "aggregateId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "aggregateVersion": {
+          "type": "integer"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "proposalId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "operationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "version": {
+              "type": "integer"
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "proposalId",
+            "operationId",
+            "version",
+            "reason"
+          ]
+        }
+      },
+      "required": [
+        "messageId",
+        "type",
+        "schemaVersion",
+        "occurredAt",
+        "correlationId",
+        "aggregateId",
+        "aggregateVersion",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "DecisionReservationRejected"
+          ]
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "occurredAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlationId": {
+          "type": "string"
+        },
+        "aggregateId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "aggregateVersion": {
+          "type": "integer"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "proposalId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "operationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "version": {
+              "type": "integer"
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "proposalId",
+            "operationId",
+            "version",
+            "reason"
+          ]
+        }
+      },
+      "required": [
+        "messageId",
+        "type",
+        "schemaVersion",
+        "occurredAt",
+        "correlationId",
+        "aggregateId",
+        "aggregateVersion",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "messageId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "DecisionRecorded"
+          ]
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "occurredAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "correlationId": {
+          "type": "string"
+        },
+        "aggregateId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "aggregateVersion": {
+          "type": "integer"
+        },
+        "payload": {
+          "type": "object",
+          "properties": {
+            "proposalId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "operationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "version": {
+              "type": "integer"
+            },
+            "outcome": {
+              "type": "string",
+              "enum": [
+                "ACCEPTED",
+                "REJECTED"
+              ]
+            },
+            "publicFeedback": {
+              "type": "string"
+            },
+            "recipientId": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "required": [
+            "proposalId",
+            "operationId",
+            "version",
+            "outcome",
+            "publicFeedback",
+            "recipientId"
+          ]
+        }
+      },
+      "required": [
+        "messageId",
+        "type",
+        "schemaVersion",
+        "occurredAt",
+        "correlationId",
+        "aggregateId",
+        "aggregateVersion",
+        "payload"
+      ]
+    }
+  ]
+}

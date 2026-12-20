@@ -1,0 +1,45 @@
+# Локальные настройки и ключи
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+
+# IDE и операционная система
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.DS_Store
+Thumbs.db
+
+# Maven и Java
+target/
+*.class
+hs_err_pid*.log
+
+# Node, Vite и Playwright
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+coverage/
+playwright-report/
+blob-report/
+test-results/
+playwright/.auth/
+
+# Python, логи и локальные данные
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.log
+*.dump
+*.sql.gz

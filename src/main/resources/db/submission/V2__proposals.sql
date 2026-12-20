@@ -1,0 +1,10 @@
+create table proposal(id uuid primary key, card jsonb not null);
+create unique index active_owner on proposal((card->>'ownerId'),(card->>'editionId')) where card->>'status' in ('DRAFT','SUBMITTED','ACCEPTED','CONFIRMED');
+create index edition_status on proposal((card->>'editionId'),(card->>'status'));
+create index by_owner on proposal((card->>'ownerId'));
+create table proposal_version(proposal uuid references proposal, version int, snapshot jsonb, created timestamptz default now(),primary key(proposal,version));
+create table revision_request(id uuid primary key, proposal uuid references proposal, data jsonb not null);
+create unique index one_request on revision_request(proposal) where data->>'status'='OPEN';
+create table participation(proposal uuid references proposal,status text,created timestamptz default now(),primary key(proposal,status));
+create table lifecycle_operation(id uuid primary key, proposal uuid, status text);
+create table decision_projection(proposal uuid primary key references proposal, data jsonb);
